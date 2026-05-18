@@ -1,0 +1,8 @@
+{
+  "name": "Roy's Notebook",
+  "description": "A private, high-performance personal notebook for handwritten note slides with secure access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

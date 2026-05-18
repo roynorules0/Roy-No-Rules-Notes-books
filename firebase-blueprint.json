@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Note": {
+      "title": "Note",
+      "description": "A set of handwritten notes pages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapter": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "pageCount": { "type": "number" },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "chapter", "thumbnail", "pageCount", "authorId", "createdAt"]
+    },
+    "Page": {
+      "title": "Page",
+      "description": "A single page within a notebook.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "index": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "index", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collection of available notes."
+    },
+    "/notes/{noteId}/pages/{pageId}": {
+      "schema": "Page",
+      "description": "Individual pages within a note."
+    }
+  }
+}

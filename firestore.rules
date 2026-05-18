@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Note Validation
+    function isValidNote(note) {
+      return note.subject is string && note.subject.size() <= 100 &&
+             note.chapter is string && note.chapter.size() <= 100 &&
+             note.thumbnail is string && note.thumbnail.size() <= 2000000 && // Base64 can be large
+             note.pageCount is number &&
+             note.authorId is string &&
+             note.createdAt != null;
+    }
+
+    // Page Validation
+    function isValidPage(page) {
+      return page.url is string && page.url.size() <= 2000000 &&
+             page.index is number &&
+             page.createdAt != null;
+    }
+
+    // Notes Collection
+    // Note: Since this app uses local passcode authentication (not Firebase Auth),
+    // we allow public read/write but enforce strict schema validation.
+    match /notes/{noteId} {
+      allow read: if true;
+      allow create: if isValidNote(incoming());
+      allow update: if isValidNote(incoming());
+      allow delete: if true; // Local app allows owner to delete
+      
+      // Pages sub-collection
+      match /pages/{pageId} {
+        allow read: if true;
+        allow create: if isValidPage(incoming());
+        allow update: if isValidPage(incoming());
+        allow delete: if true;
+      }
+    }
+
+    // User preferences (keeping for compatibility if added later)
+    match /users/{userId} {
+      match /{allPaths=**} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}
