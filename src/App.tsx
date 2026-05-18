@@ -235,20 +235,22 @@ export default function App() {
                   </div>
 
                   {/* Absolute UI Overlays for Card */}
-                  <div className="absolute top-2 left-2 flex gap-1 z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-3 left-3 flex gap-2 z-20">
                     <button 
                             onClick={(e) => handleTogglePin(e, note)}
                             className={cn(
-                                "p-2.5 backdrop-blur-md rounded-xl border transition-all shadow-lg",
-                                note.isPinned ? "bg-emerald-500 text-black border-emerald-500" : "bg-black/60 text-white/40 hover:text-emerald-400 border-white/10"
+                                "p-2 backdrop-blur-md rounded-xl border transition-all shadow-lg",
+                                note.isPinned 
+                                    ? "bg-emerald-500 text-black border-emerald-500" 
+                                    : "bg-black/60 text-white/60 hover:text-emerald-400 border-white/20"
                             )}
                             title={note.isPinned ? "Unpin" : "Pin"}
                     >
-                            <Pin size={14} />
+                            <Pin size={14} fill={note.isPinned ? "currentColor" : "none"} />
                     </button>
                     <button 
                             onClick={(e) => { e.stopPropagation(); setDeleteConfirmId(note.id); }}
-                            className="p-2.5 bg-black/60 backdrop-blur-md rounded-xl text-white/40 hover:text-red-500 border border-white/10 transition-all shadow-lg"
+                            className="p-2 bg-black/60 backdrop-blur-md rounded-xl text-white/60 hover:text-red-500 border border-white/20 transition-all shadow-lg"
                             title="Delete Notebook"
                     >
                             <Trash2 size={14} />
